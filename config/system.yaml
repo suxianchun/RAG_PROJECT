@@ -1,4 +1,10 @@
-# Phase 2+ used. Parser routing default + per-mime overrides.
+# Parser routing: 配置每种 MIME 走哪个解析器
 parser_routing:
-  default: docling
-  rules: []
+  default: markitdown
+  rules:
+    # PDF 走 docling（layout-aware）
+    "application/pdf": docling
+    "application/msword": docling
+    # Office XML 走 markitdown
+    "application/vnd.openxmlformats-officedocument.*": markitdown
+    "text/*": markitdown
