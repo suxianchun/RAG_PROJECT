@@ -23,6 +23,19 @@ dev = [
     "httpx>=0.28",
     "testcontainers[postgres]>=4.8",
 ]
+parsing = [
+    "markitdown>=0.1.6",
+    "tiktoken>=0.9",
+]
+docling = [
+    "docling>=2.16",
+]
+fixtures = [
+    # 仅用于生成测试 docx/pptx/xlsx
+    "python-docx>=1.1",
+    "python-pptx>=1.0",
+    "openpyxl>=3.1",
+]
 
 [build-system]
 requires = ["hatchling"]
