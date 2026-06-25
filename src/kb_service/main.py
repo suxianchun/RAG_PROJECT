@@ -32,3 +32,9 @@ def create_app(
     app.include_router(health_api.router)
     install_exception_handlers(app)
     return app
+
+
+# Module-level instance for `uvicorn kb_service.main:app` invocation.
+# Settings are read from env at import time.
+app = create_app()
+

@@ -1,0 +1,4 @@
+# Phase 2+ used. Parser routing default + per-mime overrides.
+parser_routing:
+  default: docling
+  rules: []

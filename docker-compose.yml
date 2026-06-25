@@ -28,5 +28,20 @@ services:
       timeout: 3s
       retries: 10
 
+  kb-api:
+    build: .
+    image: kb-api:latest
+    environment:
+      DATABASE_URL: postgresql+asyncpg://kb:kb_dev_pwd@postgres:5432/kb
+      VALKEY_URL: valkey://valkey:6379/0
+      LOG_LEVEL: INFO
+    ports:
+      - "8001:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      valkey:
+        condition: service_healthy
+
 volumes:
   pgdata:
