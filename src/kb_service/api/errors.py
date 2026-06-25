@@ -52,3 +52,10 @@ def install_exception_handlers(app: FastAPI) -> None:
     async def _unhandled(request: Request, exc: Exception):
         log.exception("unhandled error request_id=%s", request.headers.get("x-request-id"))
         return _error("internal_error", "internal server error", 500)
+
+    # Phase 3: document upload KB 404
+    from kb_service.services.document_service import KbNotFoundError as _KbUploadNotFound
+
+    @app.exception_handler(_KbUploadNotFound)
+    async def _kb_upload_not_found(_: Request, exc: _KbUploadNotFound):
+        return _error("not_found", str(exc), 404)
