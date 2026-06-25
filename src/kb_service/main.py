@@ -35,6 +35,10 @@ def create_app(
 
 
 # Module-level instance for `uvicorn kb_service.main:app` invocation.
-# Settings are read from env at import time.
-app = create_app()
+# Only built if env vars are present, so importing this module in tests
+# (without DATABASE_URL set) does not crash.
+import os
+
+if "DATABASE_URL" in os.environ and "VALKEY_URL" in os.environ:
+    app = create_app()
 
