@@ -28,6 +28,37 @@ class Settings(BaseSettings):
     log_level: str = "INFO"
     api_keys_reload_seconds: int = 60
 
+    # 上传限制（Phase 3）
+    upload_max_file_size_mb: int = 50
+    upload_allowed_mimes: list[str] = Field(
+        default_factory=lambda: [
+            "application/pdf",
+            "application/msword",
+            "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+            "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            "text/plain",
+            "text/markdown",
+        ]
+    )
+    # 系统级默认切分配置（被 KB 默认 / doc override 覆盖）
+    default_chunking_config: dict = Field(
+        default_factory=lambda: {
+            "strategy": "structural",
+            "structural": {
+                "min_heading_level": 1,
+                "max_heading_level": 4,
+                "max_tokens_per_chunk": 800,
+                "fallback_strategy": "fixed",
+                "fallback": {
+                    "chunk_size_tokens": 500,
+                    "overlap_tokens": 50,
+                    "split_by": "token",
+                },
+            },
+        }
+    )
+
     # 由 API_KEY_<PROVIDER> 自动收集（model_validator 填充）
     api_keys: dict[str, str] = Field(default_factory=dict, exclude=True)
 

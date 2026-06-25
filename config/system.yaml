@@ -8,3 +8,28 @@ parser_routing:
     # Office XML 走 markitdown
     "application/vnd.openxmlformats-officedocument.*": markitdown
     "text/*": markitdown
+
+# 文档上传限制
+upload:
+  max_file_size_mb: 50
+  allowed_mimes:
+    - "application/pdf"
+    - "application/msword"
+    - "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+    - "application/vnd.openxmlformats-officedocument.presentationml.presentation"
+    - "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    - "text/plain"
+    - "text/markdown"
+
+# 系统级默认切分配置（被 KB 默认值覆盖；KB 默认值被 doc.override 覆盖）
+default_chunking_config:
+  strategy: structural
+  structural:
+    min_heading_level: 1
+    max_heading_level: 4
+    max_tokens_per_chunk: 800
+    fallback_strategy: fixed
+    fallback:
+      chunk_size_tokens: 500
+      overlap_tokens: 50
+      split_by: token
