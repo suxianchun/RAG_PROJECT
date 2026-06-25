@@ -24,7 +24,7 @@ dev = [
     "testcontainers[postgres]>=4.8",
 ]
 parsing = [
-    "markitdown>=0.1.6",
+    "markitdown[docx,xlsx,pptx]>=0.1.6",
     "tiktoken>=0.9",
 ]
 docling = [
