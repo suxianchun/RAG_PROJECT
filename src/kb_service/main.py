@@ -17,11 +17,16 @@ def create_app(
     app = FastAPI(title=settings.app_name)
     app.state.settings = settings
 
-    # session factory stored on app.state; api.deps.get_session reads it from there
     if session_factory is None:
         from kb_service.db import create_engine, create_session_factory
+
         engine = create_engine(settings)
         session_factory = create_session_factory(engine)
     app.state.session_factory = session_factory
 
+    from kb_service.api import kb as kb_api
+    from kb_service.api.errors import install_exception_handlers
+
+    app.include_router(kb_api.router)
+    install_exception_handlers(app)
     return app
