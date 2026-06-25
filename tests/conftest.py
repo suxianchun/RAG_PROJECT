@@ -65,8 +65,12 @@ async def db_session(session_factory) -> AsyncSession:
 
 
 @pytest_asyncio.fixture
-async def client(session_factory, settings):
+async def client(session_factory, settings, tmp_path):
+    """HTTP client backed by real testcontainers PG + tmp LocalStorage."""
     app = create_app(settings=settings, session_factory=session_factory)
+    # 注入 tmp storage（Phase 3）
+    from kb_service.storage.local import LocalStorage
+    app.state.storage = LocalStorage(root=tmp_path)
     transport = ASGITransport(app=app)
     async with AsyncClient(transport=transport, base_url="http://test") as c:
         yield c
