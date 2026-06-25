@@ -24,9 +24,11 @@ def create_app(
         session_factory = create_session_factory(engine)
     app.state.session_factory = session_factory
 
+    from kb_service.api import health as health_api
     from kb_service.api import kb as kb_api
     from kb_service.api.errors import install_exception_handlers
 
     app.include_router(kb_api.router)
+    app.include_router(health_api.router)
     install_exception_handlers(app)
     return app
